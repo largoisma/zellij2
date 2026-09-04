@@ -1,0 +1,39 @@
+# This repository contains the custom code for the Ait Manos WordPress site.
+# WordPress core, local configuration, media, backups, and third-party packages
+# are intentionally not versioned.
+/*
+!/.gitignore
+!/README.md
+!/wp-content/
+
+/wp-content/*
+!/wp-content/themes/
+!/wp-content/plugins/
+
+/wp-content/themes/*
+!/wp-content/themes/zellij-luxury-tiles-main/
+
+/wp-content/plugins/*
+!/wp-content/plugins/zellij-square-metre-quantity/
+
+# Local dependencies and development output.
+**/node_modules/
+**/.cache/
+**/.vite/
+**/.eslintcache
+**/*.log
+**/*.tmp
+**/*.temp
+
+# Secrets and machine-specific configuration.
+**/.env
+**/.env.*
+!**/.env.example
+wp-config.php
+
+# Editor and operating-system files.
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+

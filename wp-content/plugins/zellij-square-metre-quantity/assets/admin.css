@@ -1,0 +1,37 @@
+#zellij_sqm_product_data .zellij-sqm-options-wrap {
+  padding: 12px;
+}
+
+#zellij_sqm_product_data .zellij-sqm-options-wrap > .form-field,
+#zellij_sqm_product_data .zellij-sqm-actions {
+  padding: 0;
+  margin: 0 0 12px;
+}
+
+.zellij-sqm-options {
+  max-width: 520px;
+}
+
+.zellij-sqm-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 7px;
+  padding: 8px 10px;
+  border: 1px solid #dcdcde;
+  background: #fff;
+}
+
+.zellij-sqm-option .dashicons-menu {
+  cursor: move;
+  color: #787c82;
+}
+
+.zellij-sqm-option input[type="number"] {
+  width: 90px;
+}
+
+.zellij-sqm-option .button-link-delete {
+  margin-left: auto;
+}
+
