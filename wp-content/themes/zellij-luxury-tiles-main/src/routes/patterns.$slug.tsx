@@ -7,12 +7,12 @@ export const Route = createFileRoute("/patterns/$slug")({
     const name = params.slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
     return {
       meta: [
-        { title: `${name} Zellij Pattern | Ait Manos` },
+        { title: `${name} Zellij Pattern | Kasbah` },
         {
           name: "description",
           content: `Traditional ${name.toLowerCase()} zellij patterns, hand-cut and assembled by Moroccan maalems.`,
         },
-        { property: "og:title", content: `${name} Zellij Pattern | Ait Manos` },
+        { property: "og:title", content: `${name} Zellij Pattern | Kasbah` },
         {
           property: "og:description",
           content: `Hand-assembled ${name.toLowerCase()} zellij patterns.`,

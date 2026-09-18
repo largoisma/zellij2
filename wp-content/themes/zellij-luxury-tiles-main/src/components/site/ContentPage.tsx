@@ -30,17 +30,11 @@ export function ContentPage({
         description={str(bag, "intro") || undefined}
       />
       <div className="container-wide max-w-3xl py-14 lg:py-20">
-        {blocks.length === 0 ? (
-          <p className="text-muted-foreground">
-            This page has no content yet. Add it from the admin dashboard.
-          </p>
-        ) : (
+        {blocks.length > 0 ? (
           <div className="space-y-10">
             {blocks.map((block, i) => (
               <section key={i}>
-                {block.heading ? (
-                  <h2 className="font-display text-2xl">{block.heading}</h2>
-                ) : null}
+                {block.heading ? <h2 className="font-display text-2xl">{block.heading}</h2> : null}
                 {block.body ? (
                   <div className="mt-3 space-y-4 leading-relaxed text-muted-foreground">
                     {block.body.split("\n\n").map((para, j) => (
@@ -51,7 +45,7 @@ export function ContentPage({
               </section>
             ))}
           </div>
-        )}
+        ) : null}
       </div>
     </div>
   );

@@ -3,7 +3,7 @@
  * Plugin Name: Zellij Square Metre Quantity
  * Description: Per-product m² quantity options with WooCommerce cart and order pricing.
  * Version: 1.0.0
- * Author: Ait Manos
+ * Author: Kasbah
  * Requires Plugins: woocommerce
  */
 

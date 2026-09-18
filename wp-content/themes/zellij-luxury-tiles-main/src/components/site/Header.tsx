@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Menu, Search, ShoppingBag, User, X, ChevronDown } from "lucide-react";
+import { Heart, Menu, Search, ShoppingBag, User, X, ChevronDown } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
+import { Sheet, SheetClose, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 import {
   Accordion,
   AccordionContent,
@@ -16,66 +15,174 @@ import { useCart } from "@/lib/cart";
 import { enabled, menuQuery, settingsQuery, str, type MenuItem } from "@/lib/store";
 import { ZellijStar } from "@/components/site/decor";
 import { cn } from "@/lib/utils";
+import { siteUrl } from "@/lib/wp-api";
+import { useWishlist } from "@/lib/wishlist";
+import { LiveProductSearch } from "@/components/site/LiveProductSearch";
+
+const DESKTOP_MENU_EVENT = "zellij:desktop-menu-open";
+
+function closeDesktopMenus() {
+  document.dispatchEvent(new CustomEvent(DESKTOP_MENU_EVENT, { detail: "" }));
+}
 
 export function Header() {
   const { data: settings } = useQuery(settingsQuery);
   const { data: menuItems = [] } = useQuery(menuQuery("primary"));
   const cart = useCart();
+  const wishlist = useWishlist();
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [term, setTerm] = useState("");
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const brand = settings?.["brand"];
   const header = settings?.["header"];
   const logoUrl = str(brand, "logo_url");
-  const logoAlt = str(brand, "logo_url_alt", str(brand, "name", "Ait Manos"));
-  const logoText = str(brand, "logo_text", "AIT MANOS");
+  const logoAlt = str(brand, "logo_url_alt", str(brand, "name", "Kasbah"));
+  const logoText = str(brand, "logo_text", "KASBAH");
   const searchPlaceholder = str(
     header,
     "search_placeholder",
     "Search for a colour, shape or collection…",
   );
 
-  function submitSearch(e: React.FormEvent) {
-    e.preventDefault();
+  useEffect(() => {
+    if (!searchOpen) return;
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") closeSearch();
+    }
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [searchOpen]);
+
+  useEffect(() => {
+    if (!searchOpen) return;
+    const focusTimer = window.setTimeout(() => searchInputRef.current?.focus(), 120);
+    return () => window.clearTimeout(focusTimer);
+  }, [searchOpen]);
+
+  useEffect(() => {
+    if (!cart.drawerOpen) return;
     setSearchOpen(false);
     setMobileOpen(false);
-    void navigate({ to: "/shop", search: { q: term || undefined } });
+    setTerm("");
+  }, [cart.drawerOpen]);
+
+  function closeSearch() {
+    setSearchOpen(false);
+    setTerm("");
+  }
+
+  function closeSearchInterfaces() {
+    setSearchOpen(false);
+    setMobileOpen(false);
+    setTerm("");
+  }
+
+  function toggleSearch() {
+    if (searchOpen) {
+      closeSearch();
+      return;
+    }
+
+    cart.closeDrawer();
+    setMobileOpen(false);
+    closeDesktopMenus();
+    setSearchOpen(true);
+  }
+
+  function changeMobileMenu(open: boolean) {
+    if (open) {
+      setSearchOpen(false);
+      cart.closeDrawer();
+      closeDesktopMenus();
+    }
+    setMobileOpen(open);
+    if (!open) setTerm("");
+  }
+
+  function submitSearch(e: React.FormEvent) {
+    e.preventDefault();
+    const query = term.trim();
+    setSearchOpen(false);
+    setMobileOpen(false);
+    setTerm("");
+    void navigate({ to: "/shop", search: { q: query || undefined } });
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/92 backdrop-blur-md">
-      {enabled(header, "announcement_enabled", true) ? (
+    <header className="site-header relative z-50 border-b border-border bg-background/92 backdrop-blur-md sm:sticky sm:top-0">
+      {enabled(header, "announcement_enabled", false) ? (
         <p className="bg-accent px-4 py-2 text-center text-[0.7rem] tracking-[0.16em] uppercase text-accent-foreground">
-          {str(
-            header,
-            "announcement_text",
-            "Handmade in Fez · Worldwide shipping · Samples from €8",
-          )}
+          {str(header, "announcement_text", "")}
         </p>
       ) : null}
 
-      <div className="container-wide flex h-16 items-center justify-between gap-4 lg:h-20">
-        <div className="flex items-center gap-2 lg:hidden">
-          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+      <div className="container-wide flex h-16 items-center justify-between gap-4 max-[430px]:gap-1 max-[430px]:px-2.5 lg:h-20">
+        <div className="flex items-center gap-2 min-[1120px]:hidden">
+          <Sheet open={mobileOpen} onOpenChange={changeMobileMenu}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" aria-label="Open menu">
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="Open menu"
+                className="max-[430px]:h-8 max-[430px]:w-8"
+              >
                 <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="left" className="w-[min(22rem,88vw)] overflow-y-auto p-0">
+            <SheetContent
+              side="left"
+              className="mobile-menu-sheet w-[min(22rem,88vw)] overflow-y-auto p-0"
+              showClose={false}
+            >
               <SheetTitle className="sr-only">Menu</SheetTitle>
-              <div className="border-b border-border px-5 py-5">
-                <form onSubmit={submitSearch} className="flex gap-2">
-                  <Input
+              <div className="tablet-menu-topbar" aria-hidden="false">
+                <SheetClose asChild>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    aria-label="Close tablet menu"
+                    className="tablet-menu-close"
+                    onClick={() => setTerm("")}
+                  >
+                    <X className="h-5 w-5" />
+                  </Button>
+                </SheetClose>
+              </div>
+              <div className="mobile-menu-search-container border-b border-border">
+                <form onSubmit={submitSearch} className="mobile-menu-search-row relative">
+                  <LiveProductSearch
+                    id="mobile-product-search"
                     value={term}
-                    onChange={(e) => setTerm(e.target.value)}
+                    onChange={setTerm}
                     placeholder={searchPlaceholder}
-                    aria-label="Search products"
+                    onEscape={closeSearchInterfaces}
+                    onNavigate={closeSearchInterfaces}
+                    className="mobile-menu-live-search"
+                    resultsClassName="mobile-menu-search-results"
                   />
-                  <Button type="submit" size="icon" aria-label="Search">
+                  <Button
+                    type="submit"
+                    size="icon"
+                    aria-label="Search"
+                    className="mobile-menu-search-submit"
+                  >
                     <Search className="h-4 w-4" />
                   </Button>
+                  <SheetClose asChild>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      aria-label="Close mobile menu"
+                      className="mobile-menu-search-close"
+                      onClick={() => setTerm("")}
+                    >
+                      <X className="h-4 w-4" />
+                    </Button>
+                  </SheetClose>
                 </form>
               </div>
               <nav className="px-5 py-3" aria-label="Mobile navigation">
@@ -94,7 +201,7 @@ export function Header() {
                     ) : (
                       <a
                         key={item.id}
-                        href={item.url}
+                        href={siteUrl(item.url)}
                         target={item.target || undefined}
                         onClick={() => setMobileOpen(false)}
                         className="block border-b border-border py-4 text-base"
@@ -115,21 +222,28 @@ export function Header() {
           ) : (
             <>
               <ZellijStar className="h-5 w-5" />
-              <span className="font-display text-xl tracking-[0.2em] whitespace-nowrap sm:text-2xl">
+              <span className="font-display text-xl tracking-[0.2em] whitespace-nowrap max-[430px]:text-base max-[430px]:tracking-[0.12em] sm:text-2xl">
                 {logoText}
               </span>
             </>
           )}
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-1 min-[1120px]:flex" aria-label="Main">
           {menuItems.map((item) =>
             item.children.length ? (
-              <DesktopMenu key={item.id} item={item} />
+              <DesktopMenu
+                key={item.id}
+                item={item}
+                onActivate={() => {
+                  setSearchOpen(false);
+                  cart.closeDrawer();
+                }}
+              />
             ) : (
               <a
                 key={item.id}
-                href={item.url}
+                href={siteUrl(item.url)}
                 target={item.target || undefined}
                 className="rounded-sm px-3 py-2 text-[0.8rem] font-medium tracking-[0.1em] uppercase transition-colors hover:text-primary"
               >
@@ -143,18 +257,43 @@ export function Header() {
           <Button
             variant="ghost"
             size="icon"
-            aria-label="Search"
-            onClick={() => setSearchOpen((v) => !v)}
+            aria-label={searchOpen ? "Close search" : "Search"}
+            aria-expanded={searchOpen}
+            aria-controls="header-product-search"
+            className="max-[430px]:h-8 max-[430px]:w-8"
+            onClick={toggleSearch}
           >
             <Search className="h-[1.15rem] w-[1.15rem]" />
           </Button>
           {enabled(header, "account_enabled", true) ? (
-            <Button asChild variant="ghost" size="icon" aria-label="Account">
-              <a href={str(header, "account_url", "/my-account/")}>
+            <Button
+              asChild
+              variant="ghost"
+              size="icon"
+              aria-label="Account"
+              className="max-[430px]:h-8 max-[430px]:w-8"
+            >
+              <a href={siteUrl(str(header, "account_url", "/my-account/"))}>
                 <User className="h-[1.15rem] w-[1.15rem]" />
               </a>
             </Button>
           ) : null}
+          <Button
+            asChild
+            variant="ghost"
+            size="icon"
+            aria-label={`Wishlist${wishlist.ids.length ? ` (${wishlist.ids.length})` : ""}`}
+            className="relative max-[430px]:h-8 max-[430px]:w-8"
+          >
+            <Link to="/wishlist">
+              <Heart className="h-[1.15rem] w-[1.15rem]" />
+              {wishlist.ids.length > 0 ? (
+                <span className="absolute right-0 top-0 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-primary px-1 text-[0.625rem] font-semibold text-primary-foreground">
+                  {wishlist.ids.length}
+                </span>
+              ) : null}
+            </Link>
+          </Button>
           {enabled(header, "cart_enabled", true) ? (
             <Button
               type="button"
@@ -163,12 +302,17 @@ export function Header() {
               aria-label="Open your bag"
               aria-controls="mini-cart-drawer"
               aria-expanded={cart.drawerOpen}
-              className="relative"
-              onClick={cart.openDrawer}
+              className="relative max-[430px]:h-8 max-[430px]:w-8"
+              onClick={() => {
+                setSearchOpen(false);
+                setMobileOpen(false);
+                closeDesktopMenus();
+                cart.openDrawer();
+              }}
             >
               <ShoppingBag className="h-[1.15rem] w-[1.15rem]" />
               {cart.count > 0 ? (
-                <span className="absolute -right-0.5 -top-0.5 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-primary px-1 text-[0.625rem] font-semibold text-primary-foreground">
+                <span className="absolute right-0 top-0 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-primary px-1 text-[0.625rem] font-semibold text-primary-foreground">
                   {cart.count}
                 </span>
               ) : null}
@@ -178,14 +322,19 @@ export function Header() {
       </div>
 
       {searchOpen ? (
-        <div className="border-t border-border bg-card">
-          <form onSubmit={submitSearch} className="container-wide flex gap-2 py-4">
-            <Input
-              autoFocus
+        <div id="header-product-search" className="border-t border-border bg-card">
+          <form
+            onSubmit={submitSearch}
+            className="desktop-search-form container-wide flex gap-2 py-4"
+          >
+            <LiveProductSearch
+              id="desktop-product-search"
               value={term}
-              onChange={(e) => setTerm(e.target.value)}
+              onChange={setTerm}
               placeholder={searchPlaceholder}
-              aria-label="Search products"
+              inputRef={searchInputRef}
+              onEscape={closeSearch}
+              onNavigate={closeSearchInterfaces}
             />
             <Button type="submit">Search</Button>
             <Button
@@ -193,7 +342,7 @@ export function Header() {
               variant="ghost"
               size="icon"
               aria-label="Close search"
-              onClick={() => setSearchOpen(false)}
+              onClick={closeSearch}
             >
               <X className="h-4 w-4" />
             </Button>
@@ -204,7 +353,7 @@ export function Header() {
   );
 }
 
-function DesktopMenu({ item }: { item: MenuItem }) {
+function DesktopMenu({ item, onActivate }: { item: MenuItem; onActivate: () => void }) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -218,6 +367,8 @@ function DesktopMenu({ item }: { item: MenuItem }) {
 
   function openMenu() {
     clearCloseTimer();
+    document.dispatchEvent(new CustomEvent(DESKTOP_MENU_EVENT, { detail: item.id }));
+    onActivate();
     setOpen(true);
   }
 
@@ -226,7 +377,19 @@ function DesktopMenu({ item }: { item: MenuItem }) {
     closeTimer.current = setTimeout(() => setOpen(false), 140);
   }
 
-  useEffect(() => () => clearCloseTimer(), []);
+  useEffect(() => {
+    const closeWhenAnotherMenuOpens = (event: Event) => {
+      if ((event as CustomEvent<string>).detail !== item.id) {
+        clearCloseTimer();
+        setOpen(false);
+      }
+    };
+    document.addEventListener(DESKTOP_MENU_EVENT, closeWhenAnotherMenuOpens);
+    return () => {
+      clearCloseTimer();
+      document.removeEventListener(DESKTOP_MENU_EVENT, closeWhenAnotherMenuOpens);
+    };
+  }, [item.id]);
 
   const menuId = `desktop-menu-${item.id}`;
 
@@ -251,7 +414,7 @@ function DesktopMenu({ item }: { item: MenuItem }) {
         type="button"
         onClick={() => {
           clearCloseTimer();
-          setOpen((value) => !value);
+          setOpen(true);
         }}
         aria-haspopup="true"
         aria-controls={menuId}
@@ -334,7 +497,7 @@ function DesktopMenuLink({
 }) {
   return (
     <a
-      href={item.url}
+      href={siteUrl(item.url)}
       target={item.target || undefined}
       onClick={onNavigate}
       className="flex items-center gap-3 py-1.5 text-[0.9rem] whitespace-nowrap transition-colors hover:text-primary"
@@ -375,7 +538,7 @@ function MobileMenuItems({
             </div>
           ) : (
             <a
-              href={item.url}
+              href={siteUrl(item.url)}
               target={item.target || undefined}
               onClick={onNavigate}
               className="block py-2 text-[0.95rem] text-muted-foreground transition-colors hover:text-primary"

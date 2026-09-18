@@ -20,7 +20,9 @@ export function TaxonomyPage({
         title={isLoading ? "Loading…" : "Not found"}
         eyebrow={eyebrow}
         description={
-          isLoading ? undefined : "This selection is no longer available. Browse all Zellij instead."
+          isLoading
+            ? undefined
+            : "This selection is no longer available. Browse all Zellij instead."
         }
       />
     );

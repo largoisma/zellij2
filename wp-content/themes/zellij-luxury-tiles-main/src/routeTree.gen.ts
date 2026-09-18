@@ -26,6 +26,7 @@ import { Route as ShopRouteImport } from './routes/shop'
 import { Route as StoryRouteImport } from './routes/story'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TradeRouteImport } from './routes/trade'
+import { Route as WishlistRouteImport } from './routes/wishlist'
 import { Route as CategorySlugRouteImport } from './routes/category.$slug'
 import { Route as CollectionsIndexRouteImport } from './routes/collections.index'
 import { Route as CollectionsSlugRouteImport } from './routes/collections.$slug'
@@ -120,6 +121,11 @@ const TradeRoute = TradeRouteImport.update({
   path: '/trade',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WishlistRoute = WishlistRouteImport.update({
+  id: '/wishlist',
+  path: '/wishlist',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CategorySlugRoute = CategorySlugRouteImport.update({
   id: '/category/$slug',
   path: '/category/$slug',
@@ -179,6 +185,7 @@ export interface FileRoutesByFullPath {
   '/story': typeof StoryRoute
   '/terms': typeof TermsRoute
   '/trade': typeof TradeRoute
+  '/wishlist': typeof WishlistRoute
   '/category/$slug': typeof CategorySlugRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/colors/$slug': typeof ColorsSlugRoute
@@ -206,6 +213,7 @@ export interface FileRoutesByTo {
   '/story': typeof StoryRoute
   '/terms': typeof TermsRoute
   '/trade': typeof TradeRoute
+  '/wishlist': typeof WishlistRoute
   '/category/$slug': typeof CategorySlugRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/colors/$slug': typeof ColorsSlugRoute
@@ -234,6 +242,7 @@ export interface FileRoutesById {
   '/story': typeof StoryRoute
   '/terms': typeof TermsRoute
   '/trade': typeof TradeRoute
+  '/wishlist': typeof WishlistRoute
   '/category/$slug': typeof CategorySlugRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/colors/$slug': typeof ColorsSlugRoute
@@ -263,6 +272,7 @@ export interface FileRouteTypes {
     | '/story'
     | '/terms'
     | '/trade'
+    | '/wishlist'
     | '/category/$slug'
     | '/collections/$slug'
     | '/colors/$slug'
@@ -290,6 +300,7 @@ export interface FileRouteTypes {
     | '/story'
     | '/terms'
     | '/trade'
+    | '/wishlist'
     | '/category/$slug'
     | '/collections/$slug'
     | '/colors/$slug'
@@ -317,6 +328,7 @@ export interface FileRouteTypes {
     | '/story'
     | '/terms'
     | '/trade'
+    | '/wishlist'
     | '/category/$slug'
     | '/collections/$slug'
     | '/colors/$slug'
@@ -345,6 +357,7 @@ export interface RootRouteChildren {
   StoryRoute: typeof StoryRoute
   TermsRoute: typeof TermsRoute
   TradeRoute: typeof TradeRoute
+  WishlistRoute: typeof WishlistRoute
   CategorySlugRoute: typeof CategorySlugRoute
   CollectionsSlugRoute: typeof CollectionsSlugRoute
   ColorsSlugRoute: typeof ColorsSlugRoute
@@ -476,6 +489,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TradeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/wishlist': {
+      id: '/wishlist'
+      path: '/wishlist'
+      fullPath: '/wishlist'
+      preLoaderRoute: typeof WishlistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/category/$slug': {
       id: '/category/$slug'
       path: '/category/$slug'
@@ -553,6 +573,7 @@ const rootRouteChildren: RootRouteChildren = {
   StoryRoute: StoryRoute,
   TermsRoute: TermsRoute,
   TradeRoute: TradeRoute,
+  WishlistRoute: WishlistRoute,
   CategorySlugRoute: CategorySlugRoute,
   CollectionsSlugRoute: CollectionsSlugRoute,
   ColorsSlugRoute: ColorsSlugRoute,

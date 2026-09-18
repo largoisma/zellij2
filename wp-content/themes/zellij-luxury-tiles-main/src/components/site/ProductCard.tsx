@@ -35,7 +35,7 @@ export function ProductCard({
   const wished = wishlist.has(product.id);
 
   return (
-    <article className={cn("group relative flex flex-col", className)}>
+    <article className={cn("group relative flex h-full flex-col", className)}>
       <Link
         to="/product/$slug"
         params={{ slug: product.slug }}
@@ -117,7 +117,7 @@ export function ProductCard({
           <span className="text-xs text-muted-foreground">{product.unit}</span>
         </div>
 
-        <div className="mt-4 flex gap-2">
+        <div className="mt-auto flex gap-2 pt-4">
           {product.requires_options ? (
             <Button asChild size="sm" className="flex-1">
               <Link to="/product/$slug" params={{ slug: product.slug }}>

@@ -1,4 +1,4 @@
-# This repository contains the custom code for the Ait Manos WordPress site.
+# This repository contains the custom code for the Kasbah WordPress site.
 # WordPress core, local configuration, media, backups, and third-party packages
 # are intentionally not versioned.
 /*
@@ -20,6 +20,8 @@
 **/node_modules/
 **/.cache/
 **/.vite/
+!/wp-content/themes/zellij-luxury-tiles-main/dist/.vite/
+!/wp-content/themes/zellij-luxury-tiles-main/dist/.vite/manifest.json
 **/.eslintcache
 **/*.log
 **/*.tmp
@@ -36,4 +38,3 @@ wp-config.php
 Thumbs.db
 .idea/
 .vscode/
-

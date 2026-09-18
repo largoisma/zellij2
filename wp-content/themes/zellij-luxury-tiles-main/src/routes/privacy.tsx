@@ -5,14 +5,16 @@ import { ContentPage } from "@/components/site/ContentPage";
 export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
-      { title: "Privacy Policy | Ait Manos" },
+      { title: "Privacy Policy | Kasbah" },
       {
         name: "description",
-        content: "How Ait Manos collects, stores and uses customer data for orders and enquiries.",
+        content: "How Kasbah collects, stores and uses customer data for orders and enquiries.",
       },
-      { property: "og:title", content: "Privacy Policy | Ait Manos" },
+      { property: "og:title", content: "Privacy Policy | Kasbah" },
       { property: "og:description", content: "How we handle your data." },
     ],
   }),
-  component: () => <ContentPage settingsKey="privacy" eyebrow="Legal" fallbackTitle="Privacy Policy" />,
+  component: () => (
+    <ContentPage settingsKey="privacy" eyebrow="Legal" fallbackTitle="Privacy Policy" />
+  ),
 });

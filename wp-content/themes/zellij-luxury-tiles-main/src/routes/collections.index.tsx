@@ -4,17 +4,17 @@ import { useQuery } from "@tanstack/react-query";
 import { CatalogHero } from "@/components/site/Catalog";
 import { assetUrl } from "@/lib/assets";
 import { taxonomiesQuery } from "@/lib/store";
+import { siteUrl } from "@/lib/wp-api";
 
 export const Route = createFileRoute("/collections/")({
   head: () => ({
     meta: [
-      { title: "Zellij Collections | Ait Manos" },
+      { title: "Zellij Collections | Kasbah" },
       {
         name: "description",
-        content:
-          "Explore our curated collections of handmade Moroccan zellij tiles.",
+        content: "Explore our curated collections of handmade Moroccan zellij tiles.",
       },
-      { property: "og:title", content: "Zellij Collections | Ait Manos" },
+      { property: "og:title", content: "Zellij Collections | Kasbah" },
       {
         property: "og:description",
         content: "Curated collections of handmade Moroccan zellij tiles.",
@@ -39,7 +39,7 @@ function CollectionsIndex() {
         {collections.map((c) => (
           <a
             key={c.id}
-            href={c.url}
+            href={siteUrl(c.url)}
             className="group relative block overflow-hidden rounded-sm"
           >
             <div className="aspect-[16/11] w-full bg-secondary">

@@ -14,14 +14,17 @@ import { apiPost } from "@/lib/wp-api";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Ait Manos | Handmade Moroccan Zellij" },
+      { title: "Contact Kasbah | Handmade Moroccan Zellij" },
       {
         name: "description",
         content:
           "Talk to our studio in Fez about zellij samples, quantities, lead times and shipping for your project.",
       },
-      { property: "og:title", content: "Contact Ait Manos" },
-      { property: "og:description", content: "Samples, quotes and project advice from our Fez studio." },
+      { property: "og:title", content: "Contact Kasbah" },
+      {
+        property: "og:description",
+        content: "Samples, quotes and project advice from our Fez studio.",
+      },
     ],
   }),
   component: ContactPage,
@@ -30,6 +33,11 @@ export const Route = createFileRoute("/contact")({
 function ContactPage() {
   const { data: settings } = useQuery(settingsQuery);
   const contact = settings?.["contact"];
+  const address = str(contact, "address");
+  const email = str(contact, "email");
+  const phone = str(contact, "phone");
+  const hours = str(contact, "hours");
+  const hasStudioDetails = Boolean(address || email || phone || hours);
   const [busy, setBusy] = useState(false);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -63,7 +71,9 @@ function ContactPage() {
         title="Contact the studio"
         description="Tell us about your project and we'll advise on formats, glazes, quantities and lead times."
       />
-      <div className="container-wide grid gap-12 py-14 lg:grid-cols-[1.2fr_1fr] lg:py-20">
+      <div
+        className={`container-wide grid gap-12 py-14 lg:py-20 ${hasStudioDetails ? "lg:grid-cols-[1.2fr_1fr]" : "max-w-3xl"}`}
+      >
         <form onSubmit={submit} className="space-y-5">
           <div className="grid gap-5 sm:grid-cols-2">
             <div className="space-y-2">
@@ -92,21 +102,27 @@ function ContactPage() {
           </Button>
         </form>
 
-        <aside className="surface-card space-y-4 p-7 text-sm text-muted-foreground">
-          <p className="eyebrow">Studio</p>
-          <p>{str(contact, "address")}</p>
-          <p>
-            <a className="hover:text-primary" href={`mailto:${str(contact, "email")}`}>
-              {str(contact, "email")}
-            </a>
-          </p>
-          <p>
-            <a className="hover:text-primary" href={`tel:${str(contact, "phone")}`}>
-              {str(contact, "phone")}
-            </a>
-          </p>
-          <p>{str(contact, "hours")}</p>
-        </aside>
+        {hasStudioDetails ? (
+          <aside className="surface-card space-y-4 p-7 text-sm text-muted-foreground">
+            <p className="eyebrow">Studio</p>
+            {address ? <p>{address}</p> : null}
+            {email ? (
+              <p>
+                <a className="hover:text-primary" href={`mailto:${email}`}>
+                  {email}
+                </a>
+              </p>
+            ) : null}
+            {phone ? (
+              <p>
+                <a className="hover:text-primary" href={`tel:${phone}`}>
+                  {phone}
+                </a>
+              </p>
+            ) : null}
+            {hours ? <p>{hours}</p> : null}
+          </aside>
+        ) : null}
       </div>
     </div>
   );

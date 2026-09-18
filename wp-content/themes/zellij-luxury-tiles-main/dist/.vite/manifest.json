@@ -1,0 +1,14 @@
+{
+  "src/wordpress-entry.tsx": {
+    "file": "assets/wordpress-entry-nZPG6WXb.js",
+    "name": "wordpress-entry",
+    "src": "src/wordpress-entry.tsx",
+    "isEntry": true,
+    "css": [
+      "assets/styles-VX59bpS2.css"
+    ],
+    "assets": [
+      "assets/styles-VX59bpS2.css"
+    ]
+  }
+}

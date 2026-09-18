@@ -19,8 +19,11 @@ export type Variant = {
   id: string;
   product_id: string;
   option_type: string;
+  attribute_name?: string | null;
+  option_slug?: string | null;
   value: string;
   hex: string | null;
+  swatch_image_url?: string | null;
   price_delta: number;
   stock: number;
   sort_order: number;
@@ -40,6 +43,12 @@ export type WooCommerceVariation = {
   labels: Record<string, string>;
   price: number;
   in_stock: boolean;
+  stock_quantity: number | null;
+  sku: string | null;
+  image_url: string | null;
+  image_alt: string | null;
+  image_thumbnail: string | null;
+  swatch_color: string | null;
 };
 
 export type Product = {
@@ -74,6 +83,7 @@ export type Product = {
   product_taxonomies?: { taxonomy_id: string }[];
   product_variants?: Variant[];
   requires_options?: boolean;
+  default_attributes?: Record<string, string>;
   woocommerce_variations?: WooCommerceVariation[];
 };
 
@@ -245,9 +255,7 @@ export const testimonialsQuery = queryOptions({
   select: (data): Testimonial[] => data.testimonials ?? [],
 });
 
-export function menuQuery(
-  location: MenuLocation,
-) {
+export function menuQuery(location: MenuLocation) {
   return queryOptions({
     queryKey: siteQueryKey,
     staleTime: 60_000,

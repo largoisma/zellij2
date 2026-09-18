@@ -2,8 +2,37 @@ declare global {
   interface Window {
     ZellijWP?: {
       restUrl?: string;
+      assetBase?: string;
+      homeUrl?: string;
+      sitePath?: string;
     };
   }
+}
+
+export function siteUrl(path: string): string {
+  if (/^(?:https?:)?\/\//.test(path) || /^(?:mailto|tel):/.test(path) || path.startsWith("#")) {
+    return path;
+  }
+  const home = window.ZellijWP?.homeUrl || "/";
+  const sitePath = (window.ZellijWP?.sitePath || "").replace(/\/$/, "");
+  const normalizedPath = `/${path.replace(/^\//, "")}`;
+
+  // WordPress may return an internal menu link relative to the host, which
+  // already includes the installation subdirectory. Do not prepend homeUrl a
+  // second time when the site is installed below the domain root.
+  if (
+    sitePath &&
+    sitePath !== "/" &&
+    (normalizedPath === sitePath || normalizedPath.startsWith(`${sitePath}/`))
+  ) {
+    try {
+      return `${new URL(home).origin}${normalizedPath}`;
+    } catch {
+      return normalizedPath;
+    }
+  }
+
+  return `${home.replace(/\/$/, "")}${normalizedPath}`;
 }
 
 function apiUrl(path: string): string {

@@ -1,4 +1,6 @@
-const appBase = import.meta.env.BASE_URL.replace(/\/$/, "");
+const appBase =
+  (typeof window !== "undefined" ? window.ZellijWP?.assetBase : undefined) ||
+  import.meta.env.BASE_URL.replace(/\/$/, "");
 
 export function assetUrl(value: string | null | undefined, fallback: string): string {
   const source = value || fallback;

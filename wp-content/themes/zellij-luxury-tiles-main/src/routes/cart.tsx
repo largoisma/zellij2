@@ -9,12 +9,12 @@ import { formatPrice } from "@/lib/store";
 export const Route = createFileRoute("/cart")({
   head: () => ({
     meta: [
-      { title: "Your Cart | Ait Manos" },
+      { title: "Your Cart | Kasbah" },
       {
         name: "description",
         content: "Review your handmade Moroccan zellij selection before checkout.",
       },
-      { property: "og:title", content: "Your Cart | Ait Manos" },
+      { property: "og:title", content: "Your Cart | Kasbah" },
       { property: "og:description", content: "Review your zellij selection before checkout." },
     ],
   }),

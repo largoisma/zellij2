@@ -12,12 +12,12 @@ export const Route = createFileRoute("/collections/$slug")({
       loaderData?.name ?? params.slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
     return {
       meta: [
-        { title: `${name} Collection | Ait Manos` },
+        { title: `${name} Collection | Kasbah` },
         {
           name: "description",
           content: `The ${name} zellij collection — curated handmade Moroccan tiles for floors, walls, kitchens and hammams.`,
         },
-        { property: "og:title", content: `${name} Collection | Ait Manos` },
+        { property: "og:title", content: `${name} Collection | Kasbah` },
         { property: "og:description", content: `Curated handmade zellij: the ${name} collection.` },
       ],
     };

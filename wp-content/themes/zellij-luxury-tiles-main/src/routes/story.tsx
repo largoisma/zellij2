@@ -10,13 +10,13 @@ import { settingsQuery, str, list } from "@/lib/store";
 export const Route = createFileRoute("/story")({
   head: () => ({
     meta: [
-      { title: "Our Story | Moroccan Zellij Makers | Ait Manos" },
+      { title: "Our Story | Moroccan Zellij Makers | Kasbah" },
       {
         name: "description",
         content:
           "We work with maalems in Fez to make zellij the traditional way — hand-cut, hand-glazed and assembled face-down, tile by tile.",
       },
-      { property: "og:title", content: "Our Story | Ait Manos" },
+      { property: "og:title", content: "Our Story | Kasbah" },
       {
         property: "og:description",
         content: "Working with maalems in Fez to make zellij the traditional way.",
@@ -91,7 +91,7 @@ function StoryPage() {
         <SectionHeading
           eyebrow="Start your project"
           title="Order samples, then order with confidence"
-          description="Hold the glaze in your hand before committing to a full order. Samples ship worldwide."
+          description="Hold the glaze in your hand before committing to a full order."
         />
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Button asChild size="lg">

@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { menuQuery, settingsQuery, str, type MenuItem } from "@/lib/store";
-import { apiPost } from "@/lib/wp-api";
+import { apiPost, siteUrl } from "@/lib/wp-api";
 import { ZellijStar } from "@/components/site/decor";
 
 export function Footer() {
@@ -18,7 +18,10 @@ export function Footer() {
   const footer = settings?.["footer"];
   const brand = settings?.["brand"];
   const logoUrl = str(brand, "logo_url");
-  const logoAlt = str(brand, "logo_url_alt", str(brand, "name", "Ait Manos"));
+  const logoAlt = str(brand, "logo_url_alt", str(brand, "name", "Kasbah"));
+  const contactAddress = str(contact, "address");
+  const contactEmail = str(contact, "email");
+  const contactPhone = str(contact, "phone");
 
   return (
     <footer className="mt-24 border-t border-border bg-secondary">
@@ -31,7 +34,7 @@ export function Footer() {
               <>
                 <ZellijStar className="h-5 w-5" />
                 <span className="font-display text-xl tracking-[0.2em]">
-                  {str(brand, "logo_text", "AIT MANOS")}
+                  {str(brand, "logo_text", "KASBAH")}
                 </span>
               </>
             )}
@@ -39,11 +42,25 @@ export function Footer() {
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
             {str(footer, "about")}
           </p>
-          <address className="mt-6 space-y-1 text-sm not-italic text-muted-foreground">
-            <p>{str(contact, "address")}</p>
-            <p><a href={`mailto:${str(contact, "email")}`} className="hover:text-primary">{str(contact, "email")}</a></p>
-            <p><a href={`tel:${str(contact, "phone")}`} className="hover:text-primary">{str(contact, "phone")}</a></p>
-          </address>
+          {contactAddress || contactEmail || contactPhone ? (
+            <address className="mt-6 space-y-1 text-sm not-italic text-muted-foreground">
+              {contactAddress ? <p>{contactAddress}</p> : null}
+              {contactEmail ? (
+                <p>
+                  <a href={`mailto:${contactEmail}`} className="hover:text-primary">
+                    {contactEmail}
+                  </a>
+                </p>
+              ) : null}
+              {contactPhone ? (
+                <p>
+                  <a href={`tel:${contactPhone}`} className="hover:text-primary">
+                    {contactPhone}
+                  </a>
+                </p>
+              ) : null}
+            </address>
+          ) : null}
           <div className="mt-6 flex flex-wrap gap-4 text-sm">
             {(
               [
@@ -55,7 +72,13 @@ export function Footer() {
             )
               .filter(([, href]) => href)
               .map(([label, href]) => (
-                <a key={label} href={href} target="_blank" rel="noreferrer noopener" className="text-muted-foreground transition-colors hover:text-primary">
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="text-muted-foreground transition-colors hover:text-primary"
+                >
                   {label}
                 </a>
               ))}
@@ -63,8 +86,14 @@ export function Footer() {
         </div>
 
         <FooterMenu title={str(footer, "shop_menu_title", "Shop")} items={shopMenu} />
-        <FooterMenu title={str(footer, "collections_menu_title", "Collections")} items={collectionsMenu} />
-        <FooterMenu title={str(footer, "information_menu_title", "Information")} items={informationMenu} />
+        <FooterMenu
+          title={str(footer, "collections_menu_title", "Collections")}
+          items={collectionsMenu}
+        />
+        <FooterMenu
+          title={str(footer, "information_menu_title", "Information")}
+          items={informationMenu}
+        />
       </div>
 
       <div className="border-t border-border">
@@ -87,7 +116,11 @@ function FooterMenu({ title, items }: { title: string; items: MenuItem[] }) {
       <ul className="mt-5 space-y-2.5 text-sm">
         {items.map((item) => (
           <li key={item.id}>
-            <a href={item.url} target={item.target || undefined} className="text-muted-foreground transition-colors hover:text-primary">
+            <a
+              href={siteUrl(item.url)}
+              target={item.target || undefined}
+              className="text-muted-foreground transition-colors hover:text-primary"
+            >
               {item.title}
             </a>
           </li>

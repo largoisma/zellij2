@@ -10,15 +10,19 @@ function precompressAssets() {
   return {
     name: "precompress-assets",
     apply: "build" as const,
-    async closeBundle() {
-      const assetsDirectory = resolve(process.cwd(), "dist", "assets");
+    async writeBundle(outputOptions: { dir?: string }) {
+      const outputDirectory = outputOptions.dir ?? resolve(process.cwd(), "dist");
+      const assetsDirectory = resolve(outputDirectory, "assets");
       const files = await readdir(assetsDirectory);
       await Promise.all(
         files
           .filter((file) => file.endsWith(".js") || file.endsWith(".css"))
           .map(async (file) => {
             const contents = await readFile(resolve(assetsDirectory, file));
-            await writeFile(resolve(assetsDirectory, `${file}.gz`), gzipSync(contents, { level: 9 }));
+            await writeFile(
+              resolve(assetsDirectory, `${file}.gz`),
+              gzipSync(contents, { level: 9 }),
+            );
           }),
       );
     },

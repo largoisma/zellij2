@@ -11,16 +11,12 @@ if (exported.status !== 0) {
   process.exit(exported.status || 1);
 }
 
-const imported = spawnSync(
-  "C:/wamp64/bin/php/php8.5.0/php.exe",
-  ["tools/import-content.php"],
-  {
-    cwd: process.cwd(),
-    input: exported.stdout,
-    encoding: "utf8",
-    maxBuffer: 20 * 1024 * 1024,
-  },
-);
+const imported = spawnSync("C:/wamp64/bin/php/php8.5.0/php.exe", ["tools/import-content.php"], {
+  cwd: process.cwd(),
+  input: exported.stdout,
+  encoding: "utf8",
+  maxBuffer: 20 * 1024 * 1024,
+});
 
 if (imported.stdout) process.stdout.write(imported.stdout);
 if (imported.stderr) process.stderr.write(imported.stderr);

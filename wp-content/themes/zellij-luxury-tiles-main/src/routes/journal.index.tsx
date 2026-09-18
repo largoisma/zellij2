@@ -8,13 +8,13 @@ import { postsQuery } from "@/lib/store";
 export const Route = createFileRoute("/journal/")({
   head: () => ({
     meta: [
-      { title: "The Zellij Journal | Ait Manos" },
+      { title: "The Zellij Journal | Kasbah" },
       {
         name: "description",
         content:
           "Notes on Moroccan zellij: choosing colours, installation, maintenance, craftsmanship and interior trends.",
       },
-      { property: "og:title", content: "The Zellij Journal | Ait Manos" },
+      { property: "og:title", content: "The Zellij Journal | Kasbah" },
       { property: "og:description", content: "Notes on zellij design, craft and installation." },
     ],
   }),

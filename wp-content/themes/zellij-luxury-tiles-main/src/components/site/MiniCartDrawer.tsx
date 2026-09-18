@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useCart } from "@/lib/cart";
 import { formatPrice, settingsQuery, str } from "@/lib/store";
 import { cn } from "@/lib/utils";
+import { siteUrl } from "@/lib/wp-api";
 
 export function MiniCartDrawer() {
   const cart = useCart();
@@ -61,8 +62,8 @@ export function MiniCartDrawer() {
   return (
     <div
       className={cn(
-        "fixed inset-x-0 bottom-0 z-[100] transition-[visibility]",
-        cart.drawerOpen ? "visible" : "invisible delay-300",
+        "fixed inset-x-0 bottom-0 z-[100] overflow-hidden transition-[visibility]",
+        cart.drawerOpen ? "visible pointer-events-auto" : "invisible pointer-events-none delay-300",
       )}
       style={{ top: `${adminBarOffset}px` }}
       aria-hidden={!cart.drawerOpen}
@@ -121,7 +122,7 @@ export function MiniCartDrawer() {
                 {str(copy, "empty_text", "Your bag is empty")}
               </p>
               <Button asChild className="mt-7 min-w-48" onClick={cart.closeDrawer}>
-                <a href={shopUrl}>{str(copy, "continue_label", "Continue shopping")}</a>
+                <a href={siteUrl(shopUrl)}>{str(copy, "continue_label", "Continue shopping")}</a>
               </Button>
             </div>
           ) : (
@@ -131,7 +132,7 @@ export function MiniCartDrawer() {
                 return (
                   <li key={line.key} className={cn("flex gap-4 py-5", updating && "opacity-60")}>
                     <a
-                      href={`/product/${encodeURIComponent(line.slug)}`}
+                      href={siteUrl(`/product/${encodeURIComponent(line.slug)}`)}
                       onClick={cart.closeDrawer}
                       className="w-24 shrink-0 overflow-hidden bg-secondary"
                     >
@@ -149,7 +150,7 @@ export function MiniCartDrawer() {
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
                           <a
-                            href={`/product/${encodeURIComponent(line.slug)}`}
+                            href={siteUrl(`/product/${encodeURIComponent(line.slug)}`)}
                             onClick={cart.closeDrawer}
                             className="font-medium leading-snug transition-colors hover:text-primary"
                           >
@@ -248,7 +249,7 @@ export function MiniCartDrawer() {
               {str(copy, "shipping_message", "Shipping and taxes are confirmed at checkout.")}
             </p>
             <Button asChild size="lg" className="mt-5 w-full" onClick={cart.closeDrawer}>
-              <a href={checkoutUrl}>{str(copy, "checkout_label", "Checkout")}</a>
+              <a href={siteUrl(checkoutUrl)}>{str(copy, "checkout_label", "Checkout")}</a>
             </Button>
             <Button
               asChild
@@ -257,7 +258,7 @@ export function MiniCartDrawer() {
               className="mt-2 w-full"
               onClick={cart.closeDrawer}
             >
-              <a href={cartUrl}>{str(copy, "view_bag_label", "View bag")}</a>
+              <a href={siteUrl(cartUrl)}>{str(copy, "view_bag_label", "View bag")}</a>
             </Button>
           </div>
         ) : null}

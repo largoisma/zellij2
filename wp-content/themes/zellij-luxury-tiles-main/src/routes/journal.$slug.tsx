@@ -12,10 +12,10 @@ export const Route = createFileRoute("/journal/$slug")({
         { title: `${name} | The Zellij Journal` },
         {
           name: "description",
-          content: `${name} — notes on Moroccan zellij design, craft, installation and care from the Ait Manos atelier.`,
+          content: `${name} — notes on Moroccan zellij design, craft, installation and care from the Kasbah atelier.`,
         },
         { property: "og:title", content: `${name} | The Zellij Journal` },
-        { property: "og:description", content: `${name} — from the Ait Manos atelier.` },
+        { property: "og:description", content: `${name} — from the Kasbah atelier.` },
         { property: "og:type", content: "article" },
       ],
     };

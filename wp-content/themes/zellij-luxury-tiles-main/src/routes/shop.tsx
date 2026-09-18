@@ -10,13 +10,13 @@ export const Route = createFileRoute("/shop")({
   }),
   head: () => ({
     meta: [
-      { title: "Shop Handmade Moroccan Zellij Tiles | Ait Manos" },
+      { title: "Shop Handmade Moroccan Zellij Tiles | Kasbah" },
       {
         name: "description",
         content:
-          "Browse handmade Moroccan zellij tiles by colour, shape, size and finish. Squares, bejmat, hexagons, star & cross and mosaic borders, shipped worldwide.",
+          "Browse handmade Moroccan zellij tiles by colour, shape, size and finish, including squares, bejmat, hexagons, star and cross, and mosaic borders.",
       },
-      { property: "og:title", content: "Shop Handmade Moroccan Zellij Tiles | Ait Manos" },
+      { property: "og:title", content: "Shop Handmade Moroccan Zellij Tiles | Kasbah" },
       {
         property: "og:description",
         content: "Handmade zellij tiles from Fez, filtered by colour, shape, size and finish.",

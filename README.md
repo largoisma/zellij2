@@ -1,6 +1,6 @@
-# Ait Manos WordPress Website
+# Kasbah WordPress Website
 
-Custom code for the Ait Manos WooCommerce website.
+Custom code for the Kasbah WooCommerce website.
 
 ## Included
 
@@ -8,6 +8,20 @@ Custom code for the Ait Manos WooCommerce website.
 - `wp-content/plugins/zellij-square-metre-quantity` — custom WooCommerce square-metre quantity functionality
 
 The compiled theme assets in `dist/` are committed because WordPress loads them directly.
+
+## Production asset safety
+
+The committed `dist/` assets and Vite manifest are synchronized with the current
+Kasbah production storefront. The PHP backend and available editable frontend
+source have also been synchronized from hosting and cleaned of public legacy
+branding. A local build succeeds, but its generated hashes do not yet match the
+currently deployed bundle, so do not replace the committed production bundle
+until the rebuilt storefront has received a full visual and functional review.
+
+Some private compatibility identifiers retain the historical `ait_manos`
+prefix so existing WordPress options, metadata, and customer verification data
+continue to work. These identifiers are not public-facing brand content and
+must not be renamed without a database migration.
 
 ## Not included
 

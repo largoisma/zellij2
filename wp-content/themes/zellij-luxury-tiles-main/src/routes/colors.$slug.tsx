@@ -7,12 +7,12 @@ export const Route = createFileRoute("/colors/$slug")({
     const name = params.slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
     return {
       meta: [
-        { title: `${name} Zellij Tiles | Ait Manos` },
+        { title: `${name} Zellij Tiles | Kasbah` },
         {
           name: "description",
           content: `Handmade Moroccan zellij tiles in ${name.toLowerCase()} glazes. Natural shade variation, made by hand in Fez.`,
         },
-        { property: "og:title", content: `${name} Zellij Tiles | Ait Manos` },
+        { property: "og:title", content: `${name} Zellij Tiles | Kasbah` },
         {
           property: "og:description",
           content: `Explore our ${name.toLowerCase()} zellij glazes.`,

@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Ait Manos design system — warm Moroccan ivory, terracotta and sage.
+ * Kasbah design system — warm Moroccan ivory, terracotta and sage.
  * All colour values are oklch semantic tokens. Never hardcode colours in components.
  */
 
@@ -208,6 +208,170 @@
   text-transform: uppercase;
   font-weight: 600;
   color: var(--color-muted-foreground);
+}
+
+/* Keep the expanded search compact on desktop without narrowing tablet/mobile. */
+@media screen and (min-width: 1200px) {
+  .desktop-search-form.container-wide {
+    width: calc(100% - 48px);
+    max-width: 1050px !important;
+    margin-right: auto;
+    margin-left: auto;
+    padding-right: 0;
+    padding-left: 0;
+  }
+}
+
+/* Keep the sticky storefront header below WordPress's logged-in admin bar. */
+@media (min-width: 640px) {
+  body.admin-bar #zellij-app .site-header {
+    top: 32px;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 782px) {
+  body.admin-bar #zellij-app .site-header {
+    top: 46px;
+  }
+}
+
+/* WordPress makes its toolbar absolute on small screens. Keep it above the
+   portalled mobile navigation and reserve the toolbar's real viewport space. */
+@media screen and (max-width: 782px) {
+  body.admin-bar #wpadminbar {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    left: 0 !important;
+    z-index: 999999 !important;
+    width: 100% !important;
+    transform: none !important;
+    pointer-events: auto !important;
+  }
+
+  body.admin-bar .mobile-menu-sheet {
+    top: 46px !important;
+    bottom: 0 !important;
+    height: calc(100dvh - 46px) !important;
+    max-height: calc(100dvh - 46px) !important;
+  }
+}
+
+/* Tablet/iPad drawers use navigation only; mobile and desktop search stay unchanged. */
+@media screen and (min-width: 768px) and (max-width: 1100px) {
+  .mobile-menu-sheet {
+    top: 0 !important;
+    bottom: auto !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+  }
+
+  body.admin-bar .mobile-menu-sheet {
+    top: 32px !important;
+    bottom: auto !important;
+    height: calc(100dvh - 32px) !important;
+    max-height: calc(100dvh - 32px) !important;
+  }
+
+  .mobile-menu-search-container {
+    display: none !important;
+  }
+
+  .tablet-menu-topbar {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    width: 100% !important;
+    height: 52px !important;
+    min-height: 52px !important;
+    padding: 3px 8px !important;
+    border-bottom: 1px solid var(--color-border) !important;
+    box-sizing: border-box !important;
+    flex: 0 0 auto !important;
+  }
+
+  .tablet-menu-close {
+    position: static !important;
+    inset: auto !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 44px !important;
+  }
+}
+
+.tablet-menu-topbar {
+  display: none;
+}
+
+@media screen and (min-width: 768px) and (max-width: 782px) {
+  body.admin-bar .mobile-menu-sheet {
+    top: 46px !important;
+    height: calc(100dvh - 46px) !important;
+    max-height: calc(100dvh - 46px) !important;
+  }
+}
+
+/* Keep the mobile drawer search controls in three independent grid columns. */
+@media screen and (max-width: 639px) {
+  .mobile-menu-search-row {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 44px 44px !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 12px !important;
+  }
+
+  .mobile-menu-search-row > .mobile-menu-live-search {
+    position: static !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .mobile-menu-search-row > .mobile-menu-live-search > input {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .mobile-menu-search-row .mobile-menu-search-results {
+    top: 100% !important;
+    right: 12px !important;
+    left: 12px !important;
+    width: auto !important;
+    margin-top: 0 !important;
+  }
+
+  .mobile-menu-search-row > .mobile-menu-search-submit,
+  .mobile-menu-search-row > .mobile-menu-search-close {
+    position: static !important;
+    inset: auto !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    margin: 0 !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+  }
+
+  .mobile-menu-search-row > .mobile-menu-search-close {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
 }
 
 @utility surface-card {

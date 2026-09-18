@@ -52,13 +52,14 @@ export function Catalog({
   const [inStockOnly, setInStockOnly] = useState(false);
   const [sort, setSort] = useState<string>("featured");
 
-  const all = products ?? [];
-  const tax = taxonomies ?? [];
+  const all = useMemo(() => products ?? [], [products]);
+  const tax = useMemo(() => taxonomies ?? [], [taxonomies]);
 
   const filtered = useMemo(() => {
     const term = (searchTerm ?? "").trim().toLowerCase();
     const taxonomyNames = new Map(tax.map((item) => [item.id, item.name]));
-    let out = all.filter((p) => p.status === "published");
+    // WooCommerce uses "publish"; retain "published" for legacy imported data.
+    let out = all.filter((p) => p.status === "publish" || p.status === "published");
 
     if (lockedTaxonomyId) {
       out = out.filter((p) =>
@@ -70,7 +71,7 @@ export function Catalog({
         const assignedCategoryNames = (p.product_taxonomies ?? [])
           .map((relation) => taxonomyNames.get(relation.taxonomy_id) ?? "")
           .join(" ");
-        return `${p.name} ${p.short_description ?? ""} ${p.description ?? ""} ${assignedCategoryNames}`
+        return `${p.name} ${p.sku ?? ""} ${p.short_description ?? ""} ${p.description ?? ""} ${assignedCategoryNames}`
           .toLowerCase()
           .includes(term);
       });
@@ -86,10 +87,8 @@ export function Catalog({
     const sorted = [...out];
     if (sort === "asc") sorted.sort((a, b) => effectivePrice(a) - effectivePrice(b));
     else if (sort === "desc") sorted.sort((a, b) => effectivePrice(b) - effectivePrice(a));
-    else if (sort === "new")
-      sorted.sort((a, b) => b.created_at.localeCompare(a.created_at));
-    else if (sort === "best")
-      sorted.sort((a, b) => Number(b.best_seller) - Number(a.best_seller));
+    else if (sort === "new") sorted.sort((a, b) => b.created_at.localeCompare(a.created_at));
+    else if (sort === "best") sorted.sort((a, b) => Number(b.best_seller) - Number(a.best_seller));
     else sorted.sort((a, b) => Number(b.featured) - Number(a.featured));
     return sorted;
   }, [all, tax, lockedTaxonomyId, searchTerm, selected, inStockOnly, sort]);
@@ -233,14 +232,9 @@ export function ProductGrid({
   taxonomies: Taxonomy[];
 }) {
   return (
-    <div className="grid grid-cols-1 gap-x-6 gap-y-12 pt-10 min-[26rem]:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-1 items-stretch gap-x-6 gap-y-12 pt-10 min-[26rem]:grid-cols-2 lg:grid-cols-3">
       {products.map((p, index) => (
-        <ProductCard
-          key={p.id}
-          product={p}
-          taxonomies={taxonomies}
-          priority={index < 3}
-        />
+        <ProductCard key={p.id} product={p} taxonomies={taxonomies} priority={index < 3} />
       ))}
     </div>
   );

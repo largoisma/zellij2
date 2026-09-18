@@ -11,12 +11,12 @@ export const Route = createFileRoute("/category/$slug")({
     const name = loaderData?.name ?? titleize(params.slug);
     return {
       meta: [
-        { title: `${name} Zellij Tiles | Ait Manos` },
+        { title: `${name} Zellij Tiles | Kasbah` },
         {
           name: "description",
-          content: `Shop handmade ${name.toLowerCase()} Moroccan zellij tiles, cut and glazed by hand in Fez and shipped worldwide.`,
+          content: `Shop handmade ${name.toLowerCase()} Moroccan zellij tiles and view current product details, prices and availability.`,
         },
-        { property: "og:title", content: `${name} Zellij Tiles | Ait Manos` },
+        { property: "og:title", content: `${name} Zellij Tiles | Kasbah` },
         {
           property: "og:description",
           content: `Handmade ${name.toLowerCase()} zellij, made in Morocco.`,

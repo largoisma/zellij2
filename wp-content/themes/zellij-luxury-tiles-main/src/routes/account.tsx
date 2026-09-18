@@ -5,12 +5,12 @@ import { CatalogHero } from "@/components/site/Catalog";
 export const Route = createFileRoute("/account")({
   head: () => ({
     meta: [
-      { title: "Your Account | Ait Manos" },
+      { title: "Your Account | Kasbah" },
       {
         name: "description",
-        content: "Access your Ait Manos orders, samples and saved zellij tiles.",
+        content: "Access your Kasbah orders, samples and saved zellij tiles.",
       },
-      { property: "og:title", content: "Your Account | Ait Manos" },
+      { property: "og:title", content: "Your Account | Kasbah" },
       { property: "og:description", content: "Orders, samples and saved tiles." },
       { name: "robots", content: "noindex" },
     ],

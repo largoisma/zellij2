@@ -9,13 +9,13 @@ import { projectsQuery, productsQuery, taxonomiesQuery } from "@/lib/store";
 export const Route = createFileRoute("/inspiration")({
   head: () => ({
     meta: [
-      { title: "Zellij Inspiration & Projects | Ait Manos" },
+      { title: "Zellij Inspiration & Projects | Kasbah" },
       {
         name: "description",
         content:
           "Kitchens, bathrooms, riads and restaurants finished in handmade Moroccan zellij — with the exact tiles used in each project.",
       },
-      { property: "og:title", content: "Zellij Inspiration & Projects | Ait Manos" },
+      { property: "og:title", content: "Zellij Inspiration & Projects | Kasbah" },
       {
         property: "og:description",
         content: "Real interiors finished in handmade Moroccan zellij.",

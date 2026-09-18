@@ -14,12 +14,12 @@ import { apiPost } from "@/lib/wp-api";
 export const Route = createFileRoute("/checkout")({
   head: () => ({
     meta: [
-      { title: "Checkout | Ait Manos" },
+      { title: "Checkout | Kasbah" },
       {
         name: "description",
         content: "Complete your handmade Moroccan zellij order and receive a shipping quote.",
       },
-      { property: "og:title", content: "Checkout | Ait Manos" },
+      { property: "og:title", content: "Checkout | Kasbah" },
       { property: "og:description", content: "Complete your zellij order." },
     ],
   }),

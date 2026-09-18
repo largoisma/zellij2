@@ -58,8 +58,14 @@ add_action( 'init', 'zellij_register_native_content', 5 );
 function zellij_product_custom_fields() {
 	echo '<div class="options_group">';
 	woocommerce_wp_text_input( array( 'id' => '_zellij_sample_price', 'label' => 'Sample price', 'type' => 'number', 'custom_attributes' => array( 'step' => '0.01', 'min' => '0' ), 'description' => 'Price for one sample tile.' ) );
-	woocommerce_wp_text_input( array( 'id' => '_zellij_unit', 'label' => 'Display unit', 'placeholder' => 'per m²' ) );
+	woocommerce_wp_select( array( 'id' => '_zellij_unit', 'label' => 'Price unit', 'options' => array( '' => 'Standard product price', 'per piece' => 'Per piece', 'per box' => 'Per box', 'per m²' => 'Per m²', 'sample' => 'Sample' ), 'description' => 'How the purchasable WooCommerce price is measured on the storefront.' ) );
 	woocommerce_wp_checkbox( array( 'id' => '_zellij_best_seller', 'label' => 'Best seller', 'description' => 'Highlight this product as a best seller.' ) );
+	woocommerce_wp_text_input( array( 'id' => '_zellij_material', 'label' => 'Zellij material', 'description' => 'Example: Moroccan clay.' ) );
+	woocommerce_wp_text_input( array( 'id' => '_zellij_thickness', 'label' => 'Tile thickness', 'description' => 'Include the unit, for example 12 mm.' ) );
+	woocommerce_wp_text_input( array( 'id' => '_zellij_usage', 'label' => 'Usage', 'description' => 'Example: Indoor / outdoor; wall / floor.' ) );
+	woocommerce_wp_text_input( array( 'id' => '_zellij_surface', 'label' => 'Surface type', 'description' => 'Example: Smooth, textured, or glazed.' ) );
+	woocommerce_wp_text_input( array( 'id' => '_zellij_country_of_origin', 'label' => 'Country of origin', 'description' => 'Example: Morocco.' ) );
+	woocommerce_wp_checkbox( array( 'id' => '_zellij_handmade', 'label' => 'Handmade / artisanal', 'description' => 'Mark products made by hand using an artisanal process.' ) );
 	echo '</div><div class="options_group">';
 	woocommerce_wp_textarea_input( array( 'id' => '_zellij_installation', 'label' => 'Installation information' ) );
 	woocommerce_wp_textarea_input( array( 'id' => '_zellij_care', 'label' => 'Care information' ) );
@@ -70,7 +76,7 @@ function zellij_product_custom_fields() {
 add_action( 'woocommerce_product_options_general_product_data', 'zellij_product_custom_fields' );
 
 function zellij_save_product_custom_fields( $product ) {
-	foreach ( array( '_zellij_sample_price', '_zellij_unit', '_zellij_installation', '_zellij_care', '_zellij_shipping_info', '_zellij_returns_info' ) as $key ) {
+	foreach ( array( '_zellij_sample_price', '_zellij_unit', '_zellij_material', '_zellij_thickness', '_zellij_usage', '_zellij_surface', '_zellij_country_of_origin', '_zellij_installation', '_zellij_care', '_zellij_shipping_info', '_zellij_returns_info' ) as $key ) {
 		if ( isset( $_POST[ $key ] ) ) {
 			$value = wp_unslash( $_POST[ $key ] );
 			$value = '_zellij_sample_price' === $key ? wc_format_decimal( $value ) : wp_kses_post( $value );
@@ -78,8 +84,58 @@ function zellij_save_product_custom_fields( $product ) {
 		}
 	}
 	$product->update_meta_data( '_zellij_best_seller', isset( $_POST['_zellij_best_seller'] ) ? '1' : '0' );
+	$product->update_meta_data( '_zellij_handmade', isset( $_POST['_zellij_handmade'] ) ? '1' : '0' );
 }
 add_action( 'woocommerce_admin_process_product_object', 'zellij_save_product_custom_fields' );
+
+/**
+ * Add a visual swatch override to every native WooCommerce variation.
+ * The variation image, price, stock and SKU remain the standard WooCommerce
+ * fields directly above this control.
+ */
+function zellij_variation_swatch_color_field( $loop, $variation_data, $variation ) {
+	$color = sanitize_hex_color( (string) get_post_meta( $variation->ID, '_zellij_swatch_color', true ) );
+	if ( ! $color ) {
+		$variation_product = wc_get_product( $variation->ID );
+		$attributes = $variation_product instanceof WC_Product_Variation ? $variation_product->get_variation_attributes() : array();
+		$color_slug = isset( $attributes['attribute_pa_color'] ) ? $attributes['attribute_pa_color'] : '';
+		$color_term = $color_slug ? get_term_by( 'slug', $color_slug, 'pa_color' ) : false;
+		if ( $color_term && ! is_wp_error( $color_term ) ) {
+			$color = sanitize_hex_color( (string) get_term_meta( $color_term->term_id, '_zellij_hex', true ) );
+		}
+	}
+
+	woocommerce_wp_text_input(
+		array(
+			'id'            => '_zellij_swatch_color_' . $variation->ID,
+			'name'          => '_zellij_swatch_color[' . $variation->ID . ']',
+			'value'         => $color ?: '#d6d3d1',
+			'label'         => 'Color swatch',
+			'description'   => 'The circle color shown for this variation on the product page.',
+			'desc_tip'      => true,
+			'type'          => 'color',
+			'wrapper_class' => 'form-row form-row-full',
+		)
+	);
+}
+add_action( 'woocommerce_product_after_variable_attributes', 'zellij_variation_swatch_color_field', 10, 3 );
+
+function zellij_save_variation_swatch_color( $variation_id ) {
+	if ( ! isset( $_POST['_zellij_swatch_color'] ) || ! is_array( $_POST['_zellij_swatch_color'] ) ) {
+		return;
+	}
+
+	$raw_color = isset( $_POST['_zellij_swatch_color'][ $variation_id ] )
+		? wp_unslash( $_POST['_zellij_swatch_color'][ $variation_id ] )
+		: '';
+	$color = sanitize_hex_color( $raw_color );
+	if ( $color ) {
+		update_post_meta( $variation_id, '_zellij_swatch_color', $color );
+	} else {
+		delete_post_meta( $variation_id, '_zellij_swatch_color' );
+	}
+}
+add_action( 'woocommerce_save_product_variation', 'zellij_save_variation_swatch_color', 10, 1 );
 
 function zellij_product_cat_add_fields() {
 	?>
